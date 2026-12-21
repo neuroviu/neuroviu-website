@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Install PDF-UA-1 validated NeuroViu resources
+      - name: Install NeuroViu accessibility resources
         shell: bash
         run: |
           set -euo pipefail
@@ -29,11 +29,11 @@ jobs:
           mkdir -p /tmp/neuroviu-validated-pdfs public/resources
           unzip -oq /tmp/neuroviu-validated-pdfs.zip -d /tmp/neuroviu-validated-pdfs
           form="/tmp/neuroviu-validated-pdfs/NeuroViu_Accommodation_Planning_Form_PDFUA_Remediated.pdf"
-          toolkit="/tmp/neuroviu-validated-pdfs/NeuroViu_Toolkit_PDFUA_Remediated.pdf"
+          toolkit="public/resources/disability-inclusive-clinical-research-accessibility-toolkit.pdf"
           test -s "$form"
           test -s "$toolkit"
           cp "$form" public/resources/disability-inclusive-clinical-research-accommodation-planning-form.pdf
-          cp "$toolkit" public/resources/disability-inclusive-clinical-research-accessibility-toolkit.pdf
+          echo "556259bf05013bcb4d9b7a97867e732ac43752153e1f054a0520d2f2d51c0dd0  $toolkit" | sha256sum -c -
           file public/resources/*accessibility-toolkit.pdf public/resources/*accommodation-planning-form.pdf
       - run: npm ci
       - run: npm run build
